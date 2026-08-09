@@ -65,6 +65,8 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        // Screenshot tests render real resources through Robolectric.
+        unitTests.isIncludeAndroidResources = true
     }
 
     lint {
@@ -105,6 +107,14 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     // android.jar's org.json is a no-op stub under unit tests; this is the real one.
     testImplementation("org.json:json:20240303")
+
+    // Renders the real composables off-device, so screenshots come from the
+    // shipping UI code rather than a mockup.
+    testImplementation(composeBom)
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.test.ext:junit:1.2.1")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 
     debugImplementation(composeBom)
     debugImplementation("androidx.compose.ui:ui-tooling")

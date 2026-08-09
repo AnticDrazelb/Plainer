@@ -6,19 +6,8 @@ units that ship with a stock launcher nobody enjoys using at 70 mph.
 One landscape screen, split down the middle: a live map on the left, whatever is
 playing on the right, and a dock of large round buttons underneath.
 
-```
-┌──────────────────────┬─────────────────────┐
-│                  ⌕   │  Spotify         ⌄  │
-│                      │      ┌────────┐   ▍ │
-│        map           │      │  art   │   ▍ │
-│          📍          │      └────────┘   ▍ │
-│                      │   Blinding Lights ▍ │
-│  ▁▁▁ © OSM           │     The Weeknd    ▍ │
-│  48 km/h             │    ⏮   ⏸   ⏭      ▍ │
-├──────────────────────┴─────────────────────┤
-│  ⚙  ☎  🎧  ➤  ≡  ⠿  ▶            10:45     │
-└────────────────────────────────────────────┘
-```
+![Plainer home screen](docs/screenshots/home.png)
+
 
 ## What it does
 
@@ -40,6 +29,29 @@ playing on the right, and a dock of large round buttons underneath.
   hardware knob and steering-wheel buttons.
 - **Driving-oriented defaults**: dark only, big touch targets, screen kept awake,
   system bars hidden, 24-hour clock — all switchable in settings.
+
+### App drawer and settings
+
+| | |
+| --- | --- |
+| ![App drawer](docs/screenshots/app-drawer.png) | ![Settings](docs/screenshots/settings.png) |
+
+Before permissions are granted, both panels say so and offer the fix rather than
+sitting empty:
+
+![First run, before permissions](docs/screenshots/home-no-media-access.png)
+
+These are real renders of the shipping composables at 1024x600 — the resolution
+of the most common aftermarket double-DIN panel — produced by
+[`ScreenshotTest`](app/src/test/java/app/plainer/screenshots/ScreenshotTest.kt)
+and refreshed with:
+
+```bash
+./gradlew testDebugUnitTest    # writes app/build/screenshots/*.png
+```
+
+Sample track metadata and app icons are stand-ins; map tiles are absent because
+osmdroid fetches them over the network, which the offline renderer does not do.
 
 ## Installing
 

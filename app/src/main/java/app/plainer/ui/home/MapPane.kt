@@ -47,6 +47,8 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 import kotlin.math.roundToInt
 
+private const val MAP_BACKDROP = 0xFF15151A.toInt()
+private const val MAP_GRID = 0xFF23232B.toInt()
 private const val DEFAULT_ZOOM = 16.5
 private const val OVERVIEW_ZOOM = 3.0
 
@@ -145,6 +147,11 @@ private fun MapCanvas(location: Location?, follow: Boolean, modifier: Modifier =
             isTilesScaledToDpi = true
             zoomController.setVisibility(CustomZoomButtonsController.Visibility.NEVER)
             controller.setZoom(OVERVIEW_ZOOM)
+            // osmdroid draws un-fetched tiles light grey by default, which is a
+            // headlight in a dark cabin. Keep the gaps dark instead.
+            setBackgroundColor(MAP_BACKDROP)
+            overlayManager.tilesOverlay.setLoadingBackgroundColor(MAP_BACKDROP)
+            overlayManager.tilesOverlay.setLoadingLineColor(MAP_GRID)
         }
     }
 
