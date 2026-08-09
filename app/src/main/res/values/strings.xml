@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Plainer</string>
+    <string name="notification_listener_label">Plainer media controls</string>
+
+    <string name="dock_settings">Settings</string>
+    <string name="dock_phone">Phone</string>
+    <string name="dock_media">Media</string>
+    <string name="dock_navigation">Navigation</string>
+    <string name="dock_equalizer">Equalizer</string>
+    <string name="dock_apps">Apps</string>
+    <string name="dock_play">Play / pause</string>
+
+    <string name="nothing_playing">Nothing playing</string>
+    <string name="tap_a_media_app">Start a media app to control it here</string>
+    <string name="grant_media_access">Grant media access</string>
+    <string name="media_access_rationale">Plainer reads the active media session to show artwork and transport controls. Enable it under Notification access.</string>
+
+    <string name="search">Search</string>
+    <string name="recenter">Recentre</string>
+    <string name="location_permission_needed">Location permission needed</string>
+    <string name="enable_location">Enable location</string>
+
+    <string name="all_apps">All apps</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+</resources>
